@@ -139,6 +139,10 @@ Pilotfish contains no GitHub code. See [concepts](docs/concepts.md) and [Driving
 
 Bugs and questions: https://github.com/rfcclub/pilotfish/issues
 
+## Releasing
+
+Releases follow GitHub milestones and ship together with orca, seal, hammerhead and pilotfish. See [Releasing](docs/releasing.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
