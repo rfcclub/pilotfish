@@ -1,6 +1,6 @@
 # @gotako/pilotfish
 
-> **Beta.** Expect breaking changes between beta releases. Install it from npm with the `beta` or `latest` tag (both currently point at the beta line). These docs describe the version in the `package.json` that shipped with them.
+> **Stable 0.2.0.** The stable release ships as a package tarball and SHA-256 checksum on [GitHub Releases](https://github.com/rfcclub/pilotfish/releases/tag/v0.2.0). This release is not published to npm. These docs describe the version in the `package.json` that shipped with them.
 
 Pilotfish takes one task from an [Orca](https://www.npmjs.com/package/@gotako/orca) `plan.json`, asks a model to write the code for it, runs the task's test, and feeds the real test failure back to the model for another try. The number of tries is bounded. When the tries run out, it stops and prints a handoff for [hammerhead-debug](https://www.npmjs.com/package/@gotako/hammerhead-debug) instead of guessing.
 
@@ -21,13 +21,13 @@ Pilotfish is small: under 400 lines of TypeScript and three configuration keys. 
 
 ## Install
 
-Pilotfish needs Node.js 22 or newer and `@gotako/orca` installed in the same project (Orca provides the `plan.json` reader).
+Pilotfish needs Node.js 22 or newer and `@gotako/orca` installed in the same project (Orca provides the `plan.json` reader). Download the Pilotfish and Orca stable package tarballs from their GitHub releases, verify their attached SHA-256 checksums, and install both from local files (replace the example paths with the downloaded paths).
 
 ```bash
-npm install @gotako/pilotfish @gotako/orca
+npm install --ignore-scripts /path/to/gotako-pilotfish-0.2.0.tgz /path/to/gotako-orca-1.7.0.tgz
 ```
 
-Pilotfish declares `@gotako/orca` (`^1.6.2-beta.7 || ^1.7.0-0`) as an optional peer, so installing Pilotfish alone does not install Orca. The range includes the `1.7.0-beta.x` releases; the older range `>=1.6.2-beta.7 <2` in pilotfish `0.2.0-beta.7` and earlier did not match any published Orca and made later `npm install` runs in the same project fail with `ETARGET`.
+Pilotfish declares `@gotako/orca` (`^1.6.2-beta.7 || ^1.7.0-0`) as an optional peer, so installing Pilotfish alone does not install Orca. The range includes the `1.7.0-beta.x` releases and `1.7.0` stable; the older range `>=1.6.2-beta.7 <2` in pilotfish `0.2.0-beta.7` and earlier did not match any published Orca and made later `npm install` runs in the same project fail with `ETARGET`.
 
 If Orca is missing, `pilotfish run` fails with the message listed in [troubleshooting](docs/troubleshooting.md#pilotfish-requires-orca).
 
@@ -38,7 +38,7 @@ This runs the whole loop with a fake "model" script, so you see the retry behavi
 ```bash
 mkdir pilotfish-demo && cd pilotfish-demo
 npm init -y
-npm install @gotako/pilotfish @gotako/orca
+npm install --ignore-scripts /path/to/gotako-pilotfish-0.2.0.tgz /path/to/gotako-orca-1.7.0.tgz
 
 # Create a change folder and a plan.json with one task (Orca commands).
 npx orca init
