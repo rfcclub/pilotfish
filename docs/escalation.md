@@ -68,7 +68,13 @@ The values are inserted without escaping. If the task's `behavior` contains a do
 
 ### Following it up
 
-[hammerhead-debug](family.md) is a separate package. Install it (`npm install @gotako/hammerhead-debug`) and run the printed command. In a test with the copy bundled inside Orca 1.7.0-beta.0 it printed `{"session_id": "dbg-...", "dir": "<changeDir>"}` and created `<changeDir>/<session_id>.json`. From there you work through its cycle: `hypothesis`, `probe`, `verdict`, then `fix`. Its usage text (from the bundled copy) is:
+[hammerhead-debug](family.md) is a separate package. Download `gotako-hammerhead-debug-0.5.0.tgz` and its checksum from the [stable GitHub release](https://github.com/rfcclub/hammerhead/releases/tag/v0.5.0), verify the SHA-256 checksum, then install the local file:
+
+```bash
+npm install --ignore-scripts /path/to/gotako-hammerhead-debug-0.5.0.tgz
+```
+
+Run the printed command after installation. In the earlier test with the copy bundled inside Orca 1.7.0-beta.0 it printed `{"session_id": "dbg-...", "dir": "<changeDir>"}` and created `<changeDir>/<session_id>.json`. From there you work through its cycle: `hypothesis`, `probe`, `verdict`, then `fix`. That bundled copy printed this usage:
 
 ```text
 hammerhead-debug open --symptom "<desc>" --repro "<cmd>" [--plan <p> --task <t>] [--dir <dir>]
@@ -82,7 +88,7 @@ hammerhead-debug check <session-id>
 hammerhead-debug list
 ```
 
-Check `hammerhead-debug --help` for the version you installed. The npm-published version was not compared with the bundled one.
+Check `hammerhead-debug --help` for the syntax of the version you installed.
 
 ## Handoff under orca loop
 

@@ -10,7 +10,7 @@ Errors from `pilotfish run` are printed to stderr as `Error: <message>` and exit
 Pilotfish requires Orca. Install the local Orca candidate tarball at the same package root: npm install --ignore-scripts /path/to/gotako-orca-candidate.tgz
 ```
 
-`@gotako/orca` cannot be resolved from pilotfish. The wording about a "local candidate tarball" is left over from an earlier release. Install it from npm into the same project: `npm install @gotako/pilotfish @gotako/orca`. Check with `ls node_modules/@gotako`.
+`@gotako/orca` cannot be resolved from Pilotfish. For the stable release, the old "candidate tarball" hint means the Orca tarball from GitHub Releases. Follow the [installation steps](../README.md#install) to download both stable tarballs, verify the attached SHA-256 checksums, and install the local files in the same project. Check with `ls node_modules/@gotako`.
 
 ### npm leaves Orca out, removes it, or fails with ETARGET
 
@@ -19,7 +19,7 @@ Seen with pilotfish `0.2.0-beta.7` or older, whose optional peer range `>=1.6.2-
 - `npm warn ERESOLVE overriding peer dependency ... peerOptional @gotako/orca@">=1.6.2-beta.7 <2"`, and `node_modules/@gotako/orca` is missing, or an Orca that was installed before disappears.
 - `npm error code ETARGET` / `No matching version found for @gotako/orca@>=1.6.2-beta.7 <2` on a later install in the same project.
 
-Fix: use pilotfish `0.2.0-beta.8` or newer (`npm install @gotako/pilotfish@latest @gotako/orca`). Pilotfish alone never installs Orca, because the peer is optional; install both.
+Fix: replace the old Pilotfish with stable `0.2.0` and install Orca in the same project using the [verified GitHub release tarballs](../README.md#install). Pilotfish alone never installs Orca, because the peer is optional.
 
 ### `bun: command not found` (or the test never passes)
 
