@@ -34,6 +34,7 @@
   "devDependencies": {
     "@gotako/orca": "^1.7.0-beta.1",
     "@types/node": "^25.6.0",
+    "gdp-wired": "0.73.0",
     "typescript": "^6.0.3",
     "vitest": "4.1.11"
   },
